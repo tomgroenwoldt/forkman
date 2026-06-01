@@ -1,0 +1,30 @@
+[package]
+name = "forklift-pac"
+version = "0.1.0"
+edition = "2021"
+description = "Forklift-themed Pac-Man for Flipper Zero"
+
+[dependencies]
+flipperzero      = "0.13"
+flipperzero-sys  = "0.13"
+flipperzero-rt   = "0.13"
+flipperzero-alloc = "0.13"
+
+[[bin]]
+name = "forklift-pac"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+debug = false
+overflow-checks = false
+
+[profile.dev]
+panic = "abort"
+opt-level = 1

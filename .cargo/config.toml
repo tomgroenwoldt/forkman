@@ -1,0 +1,13 @@
+[build]
+target = "thumbv7em-none-eabihf"
+
+[unstable]
+build-std = ["core", "alloc"]
+
+[target.thumbv7em-none-eabihf]
+rustflags = [
+    "-C", "link-arg=-Tlink.x",
+    "-C", "target-cpu=cortex-m4",
+    "-C", "relocation-model=pic",
+]
+runner = "ufbt launch"
